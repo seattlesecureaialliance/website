@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "seattlesecureaialliance-website",
+  "compatibility_date": "2026-11-26",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "seattlesecureaialliance.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.seattlesecureaialliance.org",
+      "custom_domain": true
+    }
+  ]
+}

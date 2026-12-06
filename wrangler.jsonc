@@ -9,11 +9,11 @@
   },
   "routes": [
     {
-      "pattern": "seattlesecureaialliance.org",
+      "pattern": "seattleallianceforsecureai.org",
       "custom_domain": true
     },
     {
-      "pattern": "www.seattlesecureaialliance.org",
+      "pattern": "www.seattleallianceforsecureai.org",
       "custom_domain": true
     }
   ],

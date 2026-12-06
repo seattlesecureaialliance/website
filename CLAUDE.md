@@ -1,6 +1,6 @@
-# Seattle Secure AI Alliance Website — Contributor & Agent Guide
+# Seattle Alliance for Secure AI Website — Contributor & Agent Guide
 
-This repository hosts the static website for **seattlesecureaialliance.org**, deployed on Cloudflare Workers Static Assets via GitHub Actions.
+This repository hosts the static website for **seattleallianceforsecureai.org**, deployed on Cloudflare Workers Static Assets via GitHub Actions.
 
 ## Where to Edit
 - Put all site files (HTML, CSS, JS, images, fonts, favicons) inside `public/`.
@@ -35,7 +35,7 @@ You can trigger a staging deploy in any of three ways:
    ```
 
 ### 3. Deploy to Production
-Production lives at: **https://seattlesecureaialliance.org**
+Production lives at: **https://seattleallianceforsecureai.org**
 
 - Open a Pull Request from your branch to `main`.
 - Wait for a maintainer to review the staging preview and approve the PR.

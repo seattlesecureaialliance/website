@@ -2,7 +2,7 @@
   "name": "seattlesecureaialliance-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Static website for the Seattle Secure AI Alliance (seattlesecureaialliance.org)",
+  "description": "Static website for the Seattle Alliance for Secure AI (seattleallianceforsecureai.org)",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy --env=\"\"",

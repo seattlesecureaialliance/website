@@ -55,7 +55,7 @@ jobs:
               '- **Preview URL:** https://seattlesecureaialliance-website-staging.abronow.workers.dev',
               `- **Commit:** \`${context.payload.pull_request.head.sha.slice(0, 7)}\``,
               '',
-              'Approve and merge this PR to deploy to production (`https://seattlesecureaialliance.org`).'
+              'Approve and merge this PR to deploy to production (`https://seattleallianceforsecureai.org`).'
             ].join('\n');
 
             const { data: comments } = await github.rest.issues.listComments({

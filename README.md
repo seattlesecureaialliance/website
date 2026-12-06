@@ -1,6 +1,6 @@
-# Seattle Secure AI Alliance Website
+# Seattle Alliance for Secure AI Website
 
-Static website for [seattlesecureaialliance.org](https://seattlesecureaialliance.org), deployed to Cloudflare Workers Static Assets via GitHub Actions.
+Static website for [seattleallianceforsecureai.org](https://seattleallianceforsecureai.org), deployed to Cloudflare Workers Static Assets via GitHub Actions.
 
 ## Local Development
 
@@ -13,7 +13,7 @@ npm run dev
 
 - **Staging** (`https://seattlesecureaialliance-website-staging.abronow.workers.dev`):
   - Automatically deploys on any same-repo Pull Request to `main`, push to `staging`, or manual **Deploy Staging** workflow run (`workflow_dispatch`).
-- **Production** (`https://seattlesecureaialliance.org` and `https://www.seattlesecureaialliance.org`):
+- **Production** (`https://seattleallianceforsecureai.org` and `https://www.seattleallianceforsecureai.org`):
   - Protected `main` branch requires an approved Pull Request. Merging to `main` automatically runs **Deploy Website**.
 
 To validate packaging locally without deploying:

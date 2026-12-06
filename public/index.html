@@ -1,88 +1,287 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Seattle Alliance for Secure AI</title>
-    <meta
-      name="description"
-      content="Seattle Alliance for Secure AI — advancing practical AI security in the Pacific Northwest."
-    />
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #f8fafc;
-        --fg: #0f172a;
-        --muted: #475569;
-        --accent: #0f766e;
-        --border: #cbd5e1;
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seattle Alliance for Secure AI</title>
+<meta name="description" content="Seattle Alliance for Secure AI connects the people who secure AI with the businesses that use it. Monthly events, practical frameworks, and trusted connections in Seattle.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Seattle Alliance for Secure AI">
+<meta property="og:description" content="We connect the people who secure AI with the businesses that use it.">
+<meta property="og:image" content="https://seattleallianceforsecureai.org/images/crest.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: civic and institutional; a city association's founding page, calm and credible
+   IDEA: the brand crest (wave, Space Needle, Rainier in a brush circle) as the seal on a printed charter
+   PICTURE: the brand emblem, large, on parchment; thin gold rules; no illustrations beyond the crest
+   COLOUR+TYPE: parchment ground, primary teal ink and bands, gold rules and accents, salmon sparingly; Source Serif 4 (matches wordmark) + Manrope
+   LAYOUT: charter-like bands; hero text + crest; agenda as a hanging-time list; cards with hairline borders */
+:root{color-scheme:light dark;
+--teal:#0F4A52;--teal2:#2F6D73;--gold:#D4A557;--salmon:#D9866B;--parch:#F4E8D6;
+--bg:light-dark(#F4E8D6,#0b2e33);--paper:light-dark(#faf3e7,#103a40);--ink:light-dark(#0F4A52,#f1e6d4);
+--body:light-dark(#22383b,#dfe7e3);--muted:light-dark(#4b6266,#b4c5c2);--line:light-dark(#dcc9a8,#2a5a60);--band:#0F4A52}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);line-height:1.08;text-wrap:balance;margin:0 0 .45em;font-weight:700}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.2vw,38px)}h3{font-size:20px;line-height:1.25;font-weight:600}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
+.label{font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--teal2);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.label::after{content:"";flex:0 0 48px;height:1px;background:var(--gold)}
+:root[data-theme=dark] .label{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .label{color:var(--gold)}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:9px;display:block}
+.brand small{display:block;font:700 11px/1 Manrope,sans-serif;letter-spacing:.28em;color:var(--teal2)}
+.brand span{font:700 18px/1.15 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;font-weight:500;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:color-mix(in srgb,var(--teal) 8%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:700 16px Manrope,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.primary{background:var(--teal);color:#F4E8D6}.btn.primary:hover{background:#0b3a41}
+.btn.line{border-color:var(--teal);color:var(--ink)}.btn.line:hover{background:color-mix(in srgb,var(--teal) 8%,transparent)}
+:root[data-theme=dark] .btn.primary{background:var(--gold);color:#0F4A52}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.primary{background:var(--gold);color:#0F4A52}}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--salmon);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .lead{font-size:clamp(18px,1.6vw,20px);color:var(--body)}
+.rule{width:72px;height:2px;background:var(--gold);margin:22px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.principle{font:600 17px/1.3 "Source Serif 4",Georgia,serif;font-style:italic;color:var(--teal2);margin-top:22px}
+.panel{background:var(--teal);color:#F4E8D6;border-radius:8px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--gold)}
+.panel small{font:700 12px Manrope,sans-serif;letter-spacing:.22em;color:var(--gold)}
+.panel b{font:700 clamp(30px,3.4vw,40px)/1.05 "Source Serif 4",Georgia,serif}
+.panel span{color:#d9e4df}
+.heroside{display:flex;flex-direction:column;gap:20px;align-items:center}
+.crest{width:min(100%,340px);height:auto;border-radius:12px;display:block}
+.heroside .panel{width:100%}
+.prule{height:1px;background:#3f7f84;margin:6px 0}
+.btn.gold{background:var(--gold);color:#0F4A52;margin-top:8px}.btn.gold:hover{background:#e0b56c}
+.btn.ghost{border-color:#F4E8D6;color:#F4E8D6}.btn.ghost:hover{background:#ffffff14}
+.links a.li{border:1.5px solid var(--teal);margin-left:6px}
+.event{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,52px)}
+.date{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.cal{background:var(--teal);color:#F4E8D6;border-radius:6px;text-align:center;padding:10px 14px;min-width:80px}
+.cal b{display:block;font:700 32px/1 "Source Serif 4",serif}.cal small{font-weight:700;letter-spacing:.14em;color:var(--gold);font-size:11px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched time{font:700 16px "Source Serif 4",serif;color:var(--teal2);white-space:nowrap}
+.sched li.feat span{color:var(--ink);font-weight:500}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px}
+.card p{margin:0;color:var(--muted)}
+.card .num{font:700 13px Manrope,sans-serif;letter-spacing:.18em;color:var(--gold);margin-bottom:10px;display:block;text-transform:uppercase}
+.status{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:4px;border:1px solid var(--line);color:var(--teal2);margin-top:14px}
+:root[data-theme=dark] .status{color:var(--gold)}
+.dark{background:var(--band);color:#e6eee9}
+.dark h2,.dark h3{color:#F4E8D6}
+.dark .label{color:var(--gold)}
+.dark .card{background:#0c3d44;border-color:#2b6a70}
+.dark .card p{color:#cfdcd7}
+.quote{font:600 clamp(26px,3.2vw,38px)/1.2 "Source Serif 4",Georgia,serif;color:#F4E8D6;max-width:24ch;margin:0 0 8px}
+.quote em{color:var(--gold);font-style:normal}
+.rasp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin-top:22px}
+.rasp div{border-top:1px solid var(--gold);padding-top:12px}
+.rasp b{font:600 18px "Source Serif 4",serif;display:block;color:#F4E8D6}
+.rasp span{color:#cfdcd7;font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.teams{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.teams li{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:6px 12px;font-size:15px;color:var(--ink)}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font:600 18px "Source Serif 4",serif;color:var(--ink);padding:14px 0;min-height:44px}
+details p{color:var(--muted)}
+footer{background:var(--band);color:#d9e4df}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer .brand span{color:#F4E8D6}footer .brand small{color:var(--gold)}
+footer a{color:var(--gold)}
+@media(max-width:880px){.hero .wrap,.event,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.links{display:none}.sched li{grid-template-columns:62px minmax(0,1fr)}}
+</style>
+</head>
+<body>
 
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0b1120;
-          --fg: #f1f5f9;
-          --muted: #94a3b8;
-          --accent: #2dd4bf;
-          --border: #1e293b;
-        }
-      }
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Seattle Alliance for Secure AI home">
+      <img src="/images/icon.webp" alt="" width="40" height="40">
+      <div><small>SEATTLE</small><span>Alliance for Secure AI</span></div>
+    </a>
+    <div class="links">
+      <a href="#launch">Launch event</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#principles">Principles</a><a href="#involved">Get involved</a><a class="li" href="https://www.linkedin.com/in/cato-thor">LinkedIn</a>
+    </div>
+  </div>
+</nav>
 
-      * {
-        box-sizing: border-box;
-      }
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="label">A new Seattle nonprofit</p>
+      <h1>We connect the people who secure AI with the businesses that use it.</h1>
+      <div class="rule"></div>
+      <p class="lead">We help small and mid-sized businesses use AI safely, through monthly events, practical frameworks, and trusted connections to people who know AI security. We start with security fundamentals, then help you put them into practice.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://luma.com/6l8t2frq">RSVP for Dec 8</a>
+        <a class="btn line" href="#involved">Get involved</a>
+      </div>
+      <p class="principle">Informed by enterprise. Built for everyone.</p>
+    </div>
+    <div class="heroside">
+    <img class="crest" src="/images/crest.webp" alt="Seattle Alliance for Secure AI crest: a wave, the Space Needle and Mount Rainier inside a brushstroke circle" width="600" height="626">
+    <aside class="panel" aria-label="Launch event at a glance">
+      <small>LAUNCH EVENT</small>
+      <b>Tue, Dec 8</b>
+      <span>5:30–9:00 PM · SURF Incubator<br>999 3rd Ave, Seattle</span>
+      <div class="prule"></div>
+      <span>Free · RSVP required</span>
+      <a class="btn gold" href="https://luma.com/6l8t2frq">RSVP on Luma</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/cato-thor">Connect on LinkedIn</a>
+    </aside>
+    </div>
+  </div>
+</header>
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
-        background: var(--bg);
-        color: var(--fg);
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-          Arial, sans-serif;
-        line-height: 1.6;
-      }
+<section class="band" id="launch" style="padding-top:0">
+  <div class="wrap">
+    <div class="event">
+      <div>
+        <p class="label">Launch event</p>
+        <div class="date">
+          <div class="cal"><small>DEC</small><b>8</b><small>TUE</small></div>
+          <div><h2 style="margin:0">Join the launch</h2><span class="muted">5:30–9:00 PM · SURF Incubator</span></div>
+        </div>
+        <p>Join the first monthly gathering of the Seattle Alliance for Secure AI. Meet your neighbors in AI and security, see two practical frameworks demonstrated live, and help shape what we build next.</p>
+        <p class="muted">999 3rd Ave, Seattle · Free, RSVP required · Nutritious snacks provided</p>
+        <p><strong>Bring a use case.</strong> When you RSVP, tell us how you use AI today or want to. We'll feature selected examples and offer a free consultation to selected applicants.</p>
+        <div class="cta" style="margin-top:8px"><a class="btn primary" href="https://luma.com/6l8t2frq">RSVP on Luma</a><a class="btn line" href="https://www.linkedin.com/in/cato-thor">Questions? LinkedIn</a></div>
+      </div>
+      <ol class="sched" aria-label="Agenda">
+        <li><time>5:30</time><span>Doors open and networking</span></li>
+        <li><time>6:00</time><span>Welcome and launch of the Alliance: who we are and why we're forming a nonprofit</span></li>
+        <li><time>6:05</time><span>Headliner panel: AI risk vs. opportunity, and the security basics that still apply. Panelists announced soon.</span></li>
+        <li><time>6:45</time><span>Founder update from Cato Thor, Founder &amp; Executive Director</span></li>
+        <li class="feat"><time>6:55</time><span>Where are you on the ladder? An AI governance maturity matrix for small and mid-sized businesses, with a live demo. Kyle Mack, Ph.D., CultureAgent.</span></li>
+        <li class="feat"><time>7:10</time><span>First look: the AI Assessment Wheel, with live demos on real local business use cases. What does an AI tool do, who can read or keep your data, and who pays for it? Aaron Bronow.</span></li>
+        <li class="feat"><time>7:40</time><span>AI security audits for small businesses: book yours tonight. Selected audits will be showcased at our next event. Hannah Yi.</span></li>
+        <li><time>7:50</time><span>How to get involved: request support, share a use case, join a team</span></li>
+        <li><time>7:55</time><span>Networking until 9:00, with sign-up forms and team members on hand</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-      main {
-        max-width: 40rem;
-        width: 100%;
-        border-top: 3px solid var(--accent);
-        padding-top: 1.75rem;
-      }
+<section class="band" id="about" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <p class="label">Why we exist</p>
+      <h2>AI adoption has outrun governance</h2>
+      <p>Small businesses are adopting AI faster than they can govern it. Most don't have a security team, a compliance officer, or time to read a framework. Seattle has deep AI and security expertise, but it rarely reaches the businesses that need it.</p>
+      <p>We bring those groups into the same room, and turn what we learn into plain-language guidance anyone can use.</p>
+    </div>
+    <div>
+      <p class="label">Who we serve</p>
+      <div class="grid" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+        <div class="card"><h3>Small and mid-sized businesses</h3><p>Owners and leaders who want to use AI without putting customers, data, or reputation at risk.</p></div>
+        <div class="card"><h3>AI and security practitioners</h3><p>People who secure AI and want to share what works with their community.</p></div>
+        <div class="card"><h3>Educators and learners</h3><p>Schools and continuing-ed learners building safe, responsible AI skills.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      h1 {
-        margin: 0 0 1rem;
-        font-size: clamp(1.75rem, 4vw, 2.5rem);
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-      }
+<section class="band" id="programs" style="padding-top:0">
+  <div class="wrap">
+    <p class="label">What we do</p>
+    <h2>Educate, then help implement</h2>
+    <p class="muted">Programs are open to the public. Some are just getting started.</p>
+    <div class="grid">
+      <div class="card"><span class="num">01</span><h3>Monthly gatherings</h3><p>In-person Seattle events on AI risk, trust, and practical security.</p><span class="status">Starting Dec 8</span></div>
+      <div class="card"><span class="num">02</span><h3>Practical frameworks</h3><p>Plain-language tools like the AI governance maturity ladder and the AI Assessment Wheel, published as drafts for public comment.</p><span class="status">Preview Dec 8</span></div>
+      <div class="card"><span class="num">03</span><h3>Resource directory</h3><p>A searchable index of secure-AI resources for real business questions.</p><span class="status">In development</span></div>
+      <div class="card"><span class="num">04</span><h3>Small business support</h3><p>AI security audits you can book, plus connections to people who can help, based on fit, never on payment.</p><span class="status">Booking Dec 8</span></div>
+      <div class="card"><span class="num">05</span><h3>Trainings and learning games</h3><p>Trainings for schools and continuing-ed learners, plus story-driven games that teach safe AI habits.</p><span class="status">Forming</span></div>
+      <div class="card"><span class="num">06</span><h3>Partnerships</h3><p>Collaboration with peer organizations, educators, and standards bodies, locally and globally.</p><span class="status">Ongoing</span></div>
+    </div>
+  </div>
+</section>
 
-      p {
-        margin: 0 0 1rem;
-        color: var(--muted);
-        font-size: 1.0625rem;
-      }
+<section class="band dark" id="principles">
+  <div class="wrap">
+    <p class="label">Our principles</p>
+    <p class="quote">Compliance is where we're going. <em>Governance and risk are how we get there.</em></p>
+    <div class="grid">
+      <div class="card"><h3>Informed by enterprise. Built for everyone.</h3><p>We learn from organizations with mature AI governance and translate it for businesses of every size.</p></div>
+      <div class="card"><h3>Humans stay in control</h3><p>People keep the authority and the means to shut down any AI system that has been compromised. Every Alliance standard includes a human override.</p></div>
+      <div class="card"><h3>Fast, open, and improving</h3><p>We publish early drafts, ask for public comment, and improve in the open.</p></div>
+    </div>
+    <h3 style="margin-top:44px">How we show up</h3>
+    <div class="rasp">
+      <div><b>Reliability</b><span>Events happen as announced; follow-ups arrive when promised.</span></div>
+      <div><b>Accessibility</b><span>No jargon gatekeeping; free entry points for any size.</span></div>
+      <div><b>Sustainability</b><span>Programs continue as people rotate.</span></div>
+      <div><b>Predictability</b><span>Same cadence, clear rules, advance notice of change.</span></div>
+      <div><b>Trust</b><span>Transparent decisions and honest answers.</span></div>
+    </div>
+  </div>
+</section>
 
-      footer {
-        margin-top: 2rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border);
-        font-size: 0.875rem;
-        color: var(--muted);
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Seattle Alliance for Secure AI</h1>
-      <p>
-        Advancing practical, resilient AI security across the Pacific Northwest.
-      </p>
-      <p>Our full site is coming soon.</p>
-      <footer>seattleallianceforsecureai.org</footer>
-    </main>
-  </body>
+<section class="band" id="partners">
+  <div class="wrap split">
+    <div>
+      <p class="label">Who we work with</p>
+      <h2>Built with Seattle's AI and security community</h2>
+      <p>We work alongside Seattle's AI, security, and business communities: practitioners, educators, peer organizations, and the companies building AI. We're based at SURF Incubator.</p>
+      <h3 style="margin-top:28px">Founding sponsors</h3>
+      <ul class="teams" aria-label="Founding sponsors">
+        <li>SURF Incubator</li><li>Great Wave Events</li>
+      </ul>
+      <p class="muted" style="margin-top:12px">More partner organizations will be listed here as agreements are confirmed.</p>
+    </div>
+    <div id="involved">
+      <p class="label">Get involved</p>
+      <h2>Teams are forming now</h2>
+      <p>Teams are built from volunteers. Every member signs a commitment agreement and shares the value they bring.</p>
+      <ul class="teams" aria-label="Teams">
+        <li>Thinktank</li><li>Operations</li><li>Security</li><li>Engineering</li><li>Community events</li><li>Marketing</li><li>Continuing education</li><li>Public schools</li><li>Small business support</li><li>Game development</li>
+      </ul>
+      <p class="muted" style="margin-top:12px">Our Game Development team builds story-driven games for children and adults, because stories are one of the best ways to learn new skills.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:20px">
+        <div class="card"><h3>Get support</h3><p>Run a small business? Bring us an AI question or use case.</p></div>
+        <div class="card"><h3>Volunteer</h3><p>Join a team or help at events.</p></div>
+        <div class="card"><h3>Sponsor</h3><p>Put your name in front of Seattle business owners and security leaders.</p></div>
+        <div class="card"><h3>Advise</h3><p>Share governance or security expertise with a growing nonprofit.</p></div>
+      </div>
+      <div class="cta"><a class="btn primary" href="https://www.linkedin.com/in/cato-thor">Connect with Cato on LinkedIn</a><a class="btn line" href="https://luma.com/6l8t2frq">RSVP for Dec 8</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap" style="max-width:860px">
+    <p class="label">Questions</p>
+    <details><summary>Is the Alliance a nonprofit?</summary><p>We're forming as a Washington nonprofit focused on education and practical standards. We'll share updates as we file.</p></details>
+    <details><summary>Are donations tax-deductible?</summary><p>Not yet. We'll update this page once that changes.</p></details>
+    <details><summary>Do I need to be technical to attend?</summary><p>No. Our events are built for business owners and leaders as well as practitioners.</p></details>
+    <details><summary>What does it cost?</summary><p>Events are free. RSVP is required so we can plan space and snacks.</p></details>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:36px">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/images/icon.webp" alt="" width="40" height="40"><div><small>SEATTLE</small><span>Alliance for Secure AI</span></div></a>
+    <div>SURF Incubator · 999 3rd Ave, Seattle<br><a href="https://www.linkedin.com/in/cato-thor">Connect on LinkedIn: in/cato-thor</a></div>
+  </div>
+</footer>
+
+</body>
 </html>

@@ -16,5 +16,12 @@
       "pattern": "www.seattlesecureaialliance.org",
       "custom_domain": true
     }
-  ]
+  ],
+  "env": {
+    "staging": {
+      "name": "seattlesecureaialliance-website-staging",
+      "workers_dev": true,
+      "routes": []
+    }
+  }
 }

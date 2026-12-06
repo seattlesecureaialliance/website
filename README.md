@@ -9,12 +9,16 @@ npm install
 npm run dev
 ```
 
-## Deployment
+## Staging & Production Deployments
 
-Pushing to `main` (or triggering the **Deploy Website** workflow manually) runs Wrangler to deploy everything in `public/` to Cloudflare Workers and binds `seattlesecureaialliance.org` and `www.seattlesecureaialliance.org`.
+- **Staging** (`https://seattlesecureaialliance-website-staging.abronow.workers.dev`):
+  - Automatically deploys on any same-repo Pull Request to `main`, push to `staging`, or manual **Deploy Staging** workflow run (`workflow_dispatch`).
+- **Production** (`https://seattlesecureaialliance.org` and `https://www.seattlesecureaialliance.org`):
+  - Protected `main` branch requires an approved Pull Request. Merging to `main` automatically runs **Deploy Website**.
 
 To validate packaging locally without deploying:
 
 ```bash
 npm run deploy:dry-run
+npx wrangler deploy --env staging --dry-run
 ```

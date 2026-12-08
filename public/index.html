@@ -105,8 +105,9 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
 .tab{text-align:left;font:inherit;color:inherit;cursor:pointer;border-width:1.5px}
 .tab:hover{border-color:var(--teal2)}
 .tab[aria-selected=true]{border-color:var(--teal);border-top:3px solid var(--gold);box-shadow:0 2px 0 var(--line)}
-.formpanel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-top:16px}
+.formpanel{background:#F4E8D6;border:1px solid #dcc9a8;border-radius:8px;padding:16px 20px;margin-top:16px}
 .formpanel iframe{display:block;border:0;width:100%}
+.formpanel .muted{color:#4b6266}.formpanel a{color:#0F4A52}
 details{border-top:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;font:600 18px "Source Serif 4",serif;color:var(--ink);padding:14px 0;min-height:44px}
 details p{color:var(--muted)}
@@ -339,7 +340,7 @@ footer a{color:var(--gold)}
         <button class="card tab" role="tab" aria-selected="false" data-form="e569eQ"><h3>Advise</h3><p>Share governance or security expertise with a growing nonprofit.</p></button>
       </div>
       <div class="formpanel" role="tabpanel">
-        <iframe id="tallyframe" data-tally-src="https://tally.so/embed/jeyGP1?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="620" frameborder="0" title="Get involved form"></iframe>
+        <iframe id="tallyframe" data-tally-src="https://tally.so/embed/jeyGP1?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="620" frameborder="0" title="Get involved form"></iframe>
         <p class="muted" style="font-size:14px;margin-top:8px">Form not loading? <a id="tallylink" href="https://tally.so/r/jeyGP1">Open it in a new tab</a>.</p>
       </div>
       <div class="cta"><a class="btn line" href="https://luma.com/6l8t2frq">RSVP for Dec 8</a></div>
@@ -380,7 +381,7 @@ footer a{color:var(--gold)}
   function load(){ if(window.Tally){Tally.loadEmbeds();} else { f.src=f.dataset.tallySrc; } }
   function open(id){
     tabs.forEach(function(t){t.setAttribute('aria-selected', t.dataset.form===id?'true':'false');});
-    f.removeAttribute('src'); f.dataset.tallySrc='https://tally.so/embed/'+id+'?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
+    f.removeAttribute('src'); f.dataset.tallySrc='https://tally.so/embed/'+id+'?alignLeft=1&hideTitle=1&dynamicHeight=1';
     l.href='https://tally.so/r/'+id; load();
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){open(t.dataset.form);});});

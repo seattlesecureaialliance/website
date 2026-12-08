@@ -116,7 +116,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 footer .brand span{color:#F4E8D6}footer .brand small{color:var(--gold)}
 footer a{color:var(--gold)}
 @media(max-width:880px){.hero .wrap,.event,.split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.links{display:none}.sched li{grid-template-columns:62px minmax(0,1fr)}}
+.menubtn{display:none;min-height:44px;padding:0 16px;border:1.5px solid var(--teal);border-radius:6px;background:transparent;color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer}
+@media(max-width:960px){.menubtn{display:inline-flex;align-items:center}.links{display:none;width:100%;flex-direction:column;padding-bottom:8px}nav.open .links{display:flex}.links a.li{margin-left:0;justify-content:center}}
+@media(max-width:620px){.sched li{grid-template-columns:62px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -127,8 +129,9 @@ footer a{color:var(--gold)}
       <img src="/images/icon.webp" alt="" width="40" height="40">
       <div><small>SEATTLE</small><span>Alliance for Secure AI</span></div>
     </a>
-    <div class="links">
-      <a href="#launch">Launch event</a><a href="#about">About</a><a href="#focus">Focus</a><a href="#why-now">Why now</a><a href="#team">Team</a><a href="#programs">Programs</a><a href="#teams">Teams</a><a href="#involved">Get involved</a><a href="#support">Support</a><a class="li" href="https://www.linkedin.com/company/seattle-alliance-for-secure-ai">LinkedIn</a>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="links" id="navlinks">
+      <a href="#launch">Event</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#team">Team</a><a href="#involved">Get involved</a><a href="#newsletter">Newsletter</a><a href="#support">Support</a><a class="li" href="https://www.linkedin.com/company/seattle-alliance-for-secure-ai">LinkedIn</a>
     </div>
   </div>
 </nav>
@@ -151,7 +154,7 @@ footer a{color:var(--gold)}
     <aside class="panel" aria-label="Launch event at a glance">
       <small>LAUNCH EVENT</small>
       <b>Tue, Dec 8</b>
-      <span>5:30–9:00 PM · SURF Incubator<br>999 3rd Ave, Seattle</span>
+      <span>5:30–9:00 PM · SURF Incubator<br>999 3rd Ave, Suite 700, Seattle</span>
       <div class="prule"></div>
       <span>Free · RSVP required</span>
       <a class="btn gold" href="https://luma.com/6l8t2frq">RSVP on Luma</a>
@@ -171,21 +174,32 @@ footer a{color:var(--gold)}
           <div><h2 style="margin:0">Join the launch</h2><span class="muted">5:30–9:00 PM · SURF Incubator</span></div>
         </div>
         <p>Join the first monthly gathering of the Seattle Alliance for Secure AI. Meet your neighbors in AI and security, see two practical frameworks demonstrated live, and help shape what we build next.</p>
-        <p class="muted">999 3rd Ave, Seattle · Free, RSVP required · Nutritious snacks provided</p>
+        <p class="muted">999 3rd Ave, Suite 700, Seattle · Free, RSVP required · Nutritious snacks provided</p>
         <p><strong>Bring a use case.</strong> When you RSVP, tell us how you use AI today or want to. We'll feature selected examples and offer a free consultation to selected applicants.</p>
         <div class="cta" style="margin-top:8px"><a class="btn primary" href="https://luma.com/6l8t2frq">RSVP on Luma</a><a class="btn line" href="https://www.linkedin.com/company/seattle-alliance-for-secure-ai">Questions? LinkedIn</a></div>
       </div>
       <ol class="sched" aria-label="Agenda">
         <li><time>5:30</time><span>Doors open</span></li>
-        <li><time>6:00</time><span>Welcome and launch of the Alliance: our mission and why we're forming a nonprofit</span></li>
-        <li class="feat"><time>6:10</time><span>Where are you on the ladder? An AI governance maturity matrix for small and mid-sized businesses, with a live demo. Kyle Mack, Ph.D., CultureAgent.</span></li>
-        <li class="feat"><time>6:30</time><span>First look: the AI Assessment Wheel, with live demos on real local business use cases. What does an AI tool do, who can read or keep your data, and who pays for it? Aaron Bronow.</span></li>
-        <li><time>6:50</time><span>Small-team exercise: apply the frameworks together</span></li>
-        <li><time>7:00</time><span>Founder update from Cato Thor, Founder &amp; Executive Director: the nonprofit and its supporters</span></li>
-        <li><time>7:05</time><span>Headliner panel: AI risk vs. opportunity. Panelists announced soon.</span></li>
-        <li><time>7:50</time><span>Open floor: how to get involved, plus team introductions</span></li>
-        <li><time>8:00</time><span>Networking until 9:00, with sign-up forms and team members on hand</span></li>
+        <li><time>6:00</time><span>Welcome and launch of the Alliance: who we are, why we're forming a nonprofit, and our mission to make Seattle the global hub for secure AI standards, thought leadership, and education</span></li>
+        <li class="feat"><time>6:10</time><span>A practical framework you can apply this month: an AI governance maturity matrix for small and mid-sized businesses. Kyle Mack, Ph.D., Founder &amp; Chief Scientist, CultureAgent.</span></li>
+        <li class="feat"><time>6:30</time><span>A practical framework you can apply this month: the AI Awareness Wheel. What does an AI tool do, who can read or keep your data, and who pays for it? Aaron Bronow.</span></li>
+        <li class="feat"><time>6:50</time><span>Apply the frameworks in small teams, an interactive experience</span></li>
+        <li><time>7:00</time><span>Founder update from Cato Thor, Founder &amp; Executive Director: the nonprofit we're forming, who's involved so far, and how we'll bring value to Seattle's business community</span></li>
+        <li><time>7:05</time><span>Headliner panel: AI risk vs. opportunity, and the security basics that still apply to businesses using networked technology. Moderated by Cato Thor, with Tricia Smith, Candice McGarvey, Tobi Olofintuyi, and Isaías Hernandez-Dominguez Jr.</span></li>
+        <li><time>7:50</time><span>Open floor: how to get involved with the Alliance, and thanks to the team who made this event possible</span></li>
+        <li><time>8:00</time><span>Networking until 9:00</span></li>
       </ol>
+    </div>
+    <div id="panel" style="margin-top:36px">
+      <p class="label">Headliner panel</p>
+      <h2>AI risk vs. opportunity</h2>
+      <p class="muted">Moderated by Cato Thor, Founder &amp; Executive Director.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+        <div class="card"><h3>Tricia Smith, MS</h3><p class="role">Founder, The Jule Group®</p><p>Helps nonprofit executive directors adopt AI with clarity and confidence.</p><a class="src" href="https://www.linkedin.com/in/tjsmith77/">LinkedIn</a></div>
+        <div class="card"><h3>Candice McGarvey, ACC, CFP®</h3><p class="role">Co-founder, Colaborix</p><p>Helps organizations navigate change and adopt AI, drawing on a background in financial services and leadership and advisor development.</p><a class="src" href="https://www.linkedin.com/in/candicemcgarvey/">LinkedIn</a></div>
+        <div class="card"><h3>Tobi Olofintuyi</h3><p class="role">Product builder</p><p>10+ years building AI-powered enterprise products at Oracle, Amazon, and early-stage startups, including employee sentiment systems serving 2M+ users. Background in industrial-organizational psychology.</p><a class="src" href="https://www.linkedin.com/in/olofintuyitobi/">LinkedIn</a></div>
+        <div class="card"><h3>Isaías Hernandez-Dominguez Jr.</h3><p class="role">Founder, Pesito</p><p>Mission-driven leader and self-taught programmer. Pesito makes US-to-Mexico money transfers simple and compliant.</p><a class="src" href="https://www.linkedin.com/in/isaiashd/">LinkedIn</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -247,9 +261,9 @@ footer a{color:var(--gold)}
     <p class="muted">Programs are open to the public. Some are just getting started.</p>
     <div class="grid">
       <div class="card"><span class="num">01</span><h3>Monthly gatherings</h3><p>In-person Seattle events on AI risk, trust, and practical security.</p><span class="status">Starting Dec 8</span></div>
-      <div class="card"><span class="num">02</span><h3>Practical frameworks</h3><p>Plain-language tools: the AI governance maturity ladder, the AI Assessment Wheel, scientific-method vetting of AI content, and an AI role map. Published as drafts for public comment.</p><span class="status">Preview Dec 8</span></div>
+      <div class="card"><span class="num">02</span><h3>Practical frameworks</h3><p>Plain-language tools: the AI governance maturity ladder, the AI Awareness Wheel, scientific-method vetting of AI content, and an AI role map. Published as drafts for public comment.</p><span class="status">Preview Dec 8</span></div>
       <div class="card"><span class="num">03</span><h3>Resource directory</h3><p>A searchable index of secure-AI resources for real business questions.</p><span class="status">In development</span></div>
-      <div class="card"><span class="num">04</span><h3>Small business support</h3><p>AI security audits you can book, plus connections to people who can help, based on fit, never on payment.</p><span class="status">Booking Dec 8</span></div>
+      <div class="card"><span class="num">04</span><h3>Small business support</h3><p>AI security audits for small businesses, plus connections to people who can help, based on fit, never on payment.</p><span class="status">Forming</span></div>
       <div class="card"><span class="num">05</span><h3>Trainings and learning games</h3><p>Trainings for schools and continuing-ed learners, plus story-driven games that teach safe AI habits.</p><span class="status">Forming</span></div>
       <div class="card"><span class="num">06</span><h3>Partnerships</h3><p>Collaboration with peer organizations, educators, and standards bodies, locally and globally.</p><span class="status">Ongoing</span></div>
     </div>
@@ -282,7 +296,7 @@ footer a{color:var(--gold)}
     <h2>Volunteers from security, AI, and small business</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
       <div class="card"><h3>Cato Thor</h3><p class="role">Founder &amp; Executive Director</p><p>Bridges technical systems and the people who use them, with a background in behavioral psychology, information systems, and business analytics.</p></div>
-      <div class="card"><h3>Aaron Bronow</h3><p class="role">CTO (interim) · AI Assessment Wheel lead</p><p>Director of Technology and senior engineering manager. Open-source developer with 20+ years building high-scale systems.</p></div>
+      <div class="card"><h3>Aaron Bronow</h3><p class="role">CTO (interim) · AI Awareness Wheel lead</p><p>Director of Technology and senior engineering manager. Open-source developer with 20+ years building high-scale systems.</p></div>
       <div class="card"><h3>Kyle Mack, Ph.D.</h3><p class="role">AI governance maturity ladder author</p><p>Founder and Chief Scientist of CultureAgent. AI-augmented I-O psychologist, formerly at Amazon, Meta, and Revolut.</p></div>
       <div class="card"><h3>Sue Kraemer, Ph.D.</h3><p class="role">Frameworks: scientific method for AI</p><p>Learning and development leader focused on data and AI enablement and program strategy.</p></div>
       <div class="card"><h3>Brittany Millermon</h3><p class="role">Operations (interim)</p><p>Head of AI Enablement and Knowledge Architecture at Varium and Pensato. Leads AI transformation and strategic programs.</p></div>
@@ -299,7 +313,7 @@ footer a{color:var(--gold)}
     <h2>Teams we're forming</h2>
     <p class="muted">Some teams already have volunteers. Others are open to form once enough people join. Pick one, or propose your own.</p>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
-      <div class="card"><h3>Thinktank</h3><p>Builds the Alliance's frameworks, like the maturity ladder and the AI Assessment Wheel.</p><span class="status">Open to form</span></div>
+      <div class="card"><h3>Thinktank</h3><p>Builds the Alliance's frameworks, like the maturity ladder and the AI Awareness Wheel.</p><span class="status">Open to form</span></div>
       <div class="card"><h3>Operations</h3><p>Runs our shared workspace, records, and volunteer onboarding.</p><span class="status">Open to form</span></div>
       <div class="card"><h3>Small business support</h3><p>Delivers AI security audits and connects owners with the right help.</p><span class="status">Active</span></div>
       <div class="card"><h3>Community events</h3><p>Plans and runs our monthly gatherings.</p><span class="status">Active</span></div>
@@ -348,11 +362,23 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
+<section class="band" id="newsletter" style="padding-top:0">
+  <div class="wrap" style="max-width:860px">
+    <p class="label">Newsletter</p>
+    <h2>Join the newsletter</h2>
+    <p>Get event invites, new resources, and ways to get involved.</p>
+    <div class="formpanel">
+      <iframe id="newsletterframe" data-tally-src="https://tally.so/embed/QoD8YG?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="560" frameborder="0" title="Newsletter signup form"></iframe>
+      <p class="muted" style="font-size:14px;margin-top:8px">Form not loading? <a href="https://tally.so/r/QoD8YG">Open it in a new tab</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="support" style="padding-top:0">
   <div class="wrap">
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:0">
       <div class="card" style="border-top:3px solid var(--gold)"><p class="label">Support</p><h3>Support the Alliance</h3><p>Gifts keep our events and small business audits free. We're forming as a nonprofit, so donations are not tax-deductible yet.</p><div class="cta" style="margin-top:18px"><a class="btn primary" href="https://www.linkedin.com/in/cato-thor">Message Cato on LinkedIn</a></div></div>
-      <div class="card" style="border-top:3px solid var(--gold)"><p class="label">Stay in touch</p><h3>Get event updates</h3><p>Hear about monthly gatherings, new frameworks, and audit openings. Follow our events on Luma to get each invite.</p><div class="cta" style="margin-top:18px"><a class="btn primary" href="https://luma.com/6l8t2frq">Follow on Luma</a></div></div>
+      <div class="card" style="border-top:3px solid var(--gold)"><p class="label">Stay in touch</p><h3>Get event updates</h3><p>Hear about monthly gatherings, new frameworks, and audit openings.</p><div class="cta" style="margin-top:18px"><a class="btn primary" href="#newsletter">Join the newsletter</a><a class="btn line" href="https://luma.com/6l8t2frq">Follow on Luma</a></div></div>
     </div>
   </div>
 </section>
@@ -370,10 +396,17 @@ footer a{color:var(--gold)}
 <footer class="band" style="padding-block:36px">
   <div class="wrap">
     <a class="brand" href="#top"><img src="/images/icon.webp" alt="" width="40" height="40"><div><small>SEATTLE</small><span>Alliance for Secure AI</span></div></a>
-    <div>SURF Incubator · 999 3rd Ave, Seattle<br><a href="https://www.linkedin.com/company/seattle-alliance-for-secure-ai">Follow us on LinkedIn</a></div>
+    <div>SURF Incubator · 999 3rd Ave, Suite 700, Seattle<br><a href="https://www.linkedin.com/company/seattle-alliance-for-secure-ai">Follow us on LinkedIn</a></div>
   </div>
 </footer>
 
+<script>
+(function(){
+  var nav=document.querySelector('nav'),b=nav.querySelector('.menubtn');
+  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+  nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false');});});
+})();
+</script>
 <script src="https://tally.so/widgets/embed.js" async></script>
 <script>
 (function(){
@@ -386,7 +419,7 @@ footer a{color:var(--gold)}
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){open(t.dataset.form);});});
   document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(){open(a.dataset.open);});});
-  var s=document.querySelector('script[src*="tally.so/widgets"]'); s.addEventListener('load',load); setTimeout(function(){ if(!f.src) f.src=f.dataset.tallySrc; },2500);
+  var s=document.querySelector('script[src*="tally.so/widgets"]'); s.addEventListener('load',load); setTimeout(function(){ if(!f.src) f.src=f.dataset.tallySrc; var n=document.getElementById('newsletterframe'); if(n&&!n.src) n.src=n.dataset.tallySrc; },2500);
 })();
 </script>
 </body>

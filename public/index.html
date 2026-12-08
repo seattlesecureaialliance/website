@@ -128,7 +128,7 @@ footer a{color:var(--gold)}
       <div><small>SEATTLE</small><span>Alliance for Secure AI</span></div>
     </a>
     <div class="links">
-      <a href="#launch">Launch event</a><a href="#about">About</a><a href="#focus">Focus</a><a href="#why-now">Why now</a><a href="#team">Team</a><a href="#programs">Programs</a><a href="#teams">Teams</a><a href="#involved">Get involved</a><a href="#support">Support</a><a class="li" href="https://www.linkedin.com/company/seattle-alliance-for-secure-ai">LinkedIn</a>
+      <a href="#launch">Launch event</a><a href="#about">About</a><a href="#focus">Focus</a><a href="#why-now">Why now</a><a href="#team">Team</a><a href="#programs">Programs</a><a href="#teams">Teams</a><a href="#involved">Get involved</a><a href="#newsletter">Newsletter</a><a href="#support">Support</a><a class="li" href="https://www.linkedin.com/company/seattle-alliance-for-secure-ai">LinkedIn</a>
     </div>
   </div>
 </nav>
@@ -348,6 +348,18 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
+<section class="band" id="newsletter" style="padding-top:0">
+  <div class="wrap" style="max-width:860px">
+    <p class="label">Newsletter</p>
+    <h2>Join the newsletter</h2>
+    <p>Get event invites, new resources, and ways to get involved.</p>
+    <div class="formpanel">
+      <iframe id="newsletterframe" data-tally-src="https://tally.so/embed/QoD8YG?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="560" frameborder="0" title="Newsletter signup form"></iframe>
+      <p class="muted" style="font-size:14px;margin-top:8px">Form not loading? <a href="https://tally.so/r/QoD8YG">Open it in a new tab</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="support" style="padding-top:0">
   <div class="wrap">
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:0">
@@ -386,7 +398,7 @@ footer a{color:var(--gold)}
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){open(t.dataset.form);});});
   document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(){open(a.dataset.open);});});
-  var s=document.querySelector('script[src*="tally.so/widgets"]'); s.addEventListener('load',load); setTimeout(function(){ if(!f.src) f.src=f.dataset.tallySrc; },2500);
+  var s=document.querySelector('script[src*="tally.so/widgets"]'); s.addEventListener('load',load); setTimeout(function(){ if(!f.src) f.src=f.dataset.tallySrc; var n=document.getElementById('newsletterframe'); if(n&&!n.src) n.src=n.dataset.tallySrc; },2500);
 })();
 </script>
 </body>

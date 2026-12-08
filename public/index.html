@@ -101,6 +101,12 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
 .teams{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .teams li{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:6px 12px;font-size:15px;color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:20px}
+.tab{text-align:left;font:inherit;color:inherit;cursor:pointer;border-width:1.5px}
+.tab:hover{border-color:var(--teal2)}
+.tab[aria-selected=true]{border-color:var(--teal);border-top:3px solid var(--gold);box-shadow:0 2px 0 var(--line)}
+.formpanel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-top:16px}
+.formpanel iframe{display:block;border:0;width:100%}
 details{border-top:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;font:600 18px "Source Serif 4",serif;color:var(--ink);padding:14px 0;min-height:44px}
 details p{color:var(--muted)}
@@ -320,19 +326,23 @@ footer a{color:var(--gold)}
       <h3 style="margin-top:28px" id="sponsors">Become a sponsor</h3>
       <p>Sponsors fund community events and aligned initiatives, including free small business audits, and put their name in front of Seattle business owners and security leaders. Sponsors never influence who we recommend: referrals are based on fit, never on payment.</p>
       <p class="muted">Sponsorship packages are available on request.</p>
-      <a class="btn line" href="https://www.linkedin.com/in/cato-thor">Ask about sponsoring</a>
+      <a class="btn line" href="#involved" data-open="9NW2DX">Ask about sponsoring</a>
     </div>
     <div id="involved">
       <p class="label">Get involved</p>
       <h2>Teams are forming now</h2>
       <p>Teams are built from volunteers. Every member signs a commitment agreement and shares the value they bring. <a href="#teams">See the teams</a>.</p>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:20px">
-        <div class="card"><h3>Get support</h3><p>Run a small business? Bring us an AI question or use case.</p></div>
-        <div class="card"><h3>Volunteer</h3><p>Join a team or help at events.</p></div>
-        <div class="card"><h3>Sponsor</h3><p>Put your name in front of Seattle business owners and security leaders.</p></div>
-        <div class="card"><h3>Advise</h3><p>Share governance or security expertise with a growing nonprofit.</p></div>
+      <div class="tabs" role="tablist" aria-label="Get involved forms">
+        <button class="card tab" role="tab" aria-selected="true" data-form="jeyGP1"><h3>Get support</h3><p>Run a small business? Bring us an AI question or use case.</p></button>
+        <button class="card tab" role="tab" aria-selected="false" data-form="Nq68Wp"><h3>Volunteer</h3><p>Join a team or help at events.</p></button>
+        <button class="card tab" role="tab" aria-selected="false" data-form="9NW2DX"><h3>Sponsor</h3><p>Fund community events and aligned initiatives.</p></button>
+        <button class="card tab" role="tab" aria-selected="false" data-form="e569eQ"><h3>Advise</h3><p>Share governance or security expertise with a growing nonprofit.</p></button>
       </div>
-      <div class="cta"><a class="btn primary" href="https://www.linkedin.com/in/cato-thor">Connect with Cato on LinkedIn</a><a class="btn line" href="https://luma.com/6l8t2frq">RSVP for Dec 8</a></div>
+      <div class="formpanel" role="tabpanel">
+        <iframe id="tallyframe" data-tally-src="https://tally.so/embed/jeyGP1?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="620" frameborder="0" title="Get involved form"></iframe>
+        <p class="muted" style="font-size:14px;margin-top:8px">Form not loading? <a id="tallylink" href="https://tally.so/r/jeyGP1">Open it in a new tab</a>.</p>
+      </div>
+      <div class="cta"><a class="btn line" href="https://luma.com/6l8t2frq">RSVP for Dec 8</a></div>
     </div>
   </div>
 </section>
@@ -363,5 +373,20 @@ footer a{color:var(--gold)}
   </div>
 </footer>
 
+<script src="https://tally.so/widgets/embed.js" async></script>
+<script>
+(function(){
+  var f=document.getElementById('tallyframe'),l=document.getElementById('tallylink'),tabs=document.querySelectorAll('.tab');
+  function load(){ if(window.Tally){Tally.loadEmbeds();} else { f.src=f.dataset.tallySrc; } }
+  function open(id){
+    tabs.forEach(function(t){t.setAttribute('aria-selected', t.dataset.form===id?'true':'false');});
+    f.removeAttribute('src'); f.dataset.tallySrc='https://tally.so/embed/'+id+'?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
+    l.href='https://tally.so/r/'+id; load();
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){open(t.dataset.form);});});
+  document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(){open(a.dataset.open);});});
+  var s=document.querySelector('script[src*="tally.so/widgets"]'); s.addEventListener('load',load); setTimeout(function(){ if(!f.src) f.src=f.dataset.tallySrc; },2500);
+})();
+</script>
 </body>
 </html>

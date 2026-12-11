@@ -1,0 +1,60 @@
+# Seattle Alliance for Secure AI (SASAI)
+
+> A new Seattle nonprofit that makes secure AI practices normal for everyone. We teach through education and edutainment, and we publicly share the standards that make AI compliance achievable for small businesses, nonprofits, educators, and everyday AI users.
+
+- Website: https://seattleallianceforsecureai.org/
+- LinkedIn: https://www.linkedin.com/company/seattle-alliance-for-secure-ai
+- Based at: SURF Incubator, 999 3rd Ave, Suite 700, Seattle, WA
+- Founder & Executive Director: Cato Thor
+- Also known as: SASAI; formerly "Seattle Secure AI Alliance"
+- Not affiliated with: the Alliance for Secure AI (Washington, D.C.) or the Open Secure AI Alliance (Linux Foundation)
+
+## Mission
+
+We help everyone take ownership of AI. We make secure AI practices normal for everyone: teaching them through education and edutainment, and publicly sharing the standards that make compliance achievable.
+
+Guiding principle: Informed by enterprise. Tailored for small business. Built for everyone.
+
+Market position: Seattle's translation layer for secure AI. AI security practitioners turn enterprise standards into plain-language standards for small organizations and everyday users, who can then find vetted local help.
+
+## Who we serve
+
+- Small businesses and nonprofits
+- AI and security practitioners
+- Educators and learners
+- Everyday AI users
+
+## Programs
+
+- Monthly gatherings: free, in-person Seattle events on AI risk, trust, and practical security. Launched Dec 8, 2026; next gathering January 2027 (date to be announced).
+- Practical frameworks: the AI governance maturity ladder, the AI Awareness Wheel (Mode, Memory, Money), scientific-method vetting of AI content, and an AI role map. Published as drafts for public comment.
+- SASAI Starter Kit: a free, no-login kit (maturity ladder, AI Awareness Wheel, one-page checklist) mapped to NIST AI RMF, OWASP GenAI, and CSA's AI Controls Matrix. Target: Q1 2027.
+- Resource directory: a searchable index of secure-AI resources (in development).
+- Small business support: connections to trusted people who can help, based on fit, never on payment.
+- Trainings and learning games for schools and continuing-education learners.
+
+## Principles
+
+- Compliance is where we're going; governance and risk are how we get there.
+- Humans keep the authority and the means to shut down any compromised AI system. Every Alliance standard requires a human override and a tested shutdown path.
+- We publish early drafts, ask for public comment, and improve in the open.
+- Enthusiasts and skeptics alike are invited.
+
+Values: Trust, Access, Diversity, Rigor + Speed, Collaboration, Excellence.
+
+## Get involved
+
+All forms are on the homepage under "Get involved": https://seattleallianceforsecureai.org/#involved
+
+- Get support (small businesses with an AI question or use case)
+- Volunteer (join a team)
+- Sponsor (fund community events and aligned initiatives)
+- Advise (share governance or security expertise)
+- Newsletter: https://seattleallianceforsecureai.org/#newsletter
+
+## FAQ
+
+- Is SASAI a nonprofit? We're forming as a Washington nonprofit focused on education and practical standards.
+- Are donations tax-deductible? Not yet.
+- Do I need to be technical to attend? No. Events are built for business owners and leaders as well as practitioners.
+- What does it cost? Events are free; RSVP is required.
